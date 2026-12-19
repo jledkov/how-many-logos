@@ -1,0 +1,105 @@
+/* How Many Logos: layout that belongs to this app only.
+   Colours, type, spacing and components come from LEDS (leds.css). */
+
+.noscript { padding: var(--space-3); }
+
+#welcome.ds-poster {
+  padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+}
+
+#app {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+#app > section {
+  padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+}
+
+.ds-poster .ds-poster__note { max-width: 36ch; }
+
+#welcome .ds-poster__question { max-width: 16ch; }
+
+.screen-back { margin-top: var(--space-5); }
+
+.screen-title { margin-top: var(--space-4); }
+
+.block { margin-top: var(--space-6); }
+
+.stack-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.stack-actions .ds-action { display: block; }
+
+.home-amount { margin-top: var(--space-4); }
+
+.preset-edit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.result-screen { padding-top: var(--space-5); }
+
+.logo-slider {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin-inline: calc(var(--gutter-app) * -1);
+  padding-inline: var(--gutter-app);
+  padding-bottom: var(--space-2);
+  -webkit-overflow-scrolling: touch;
+}
+
+.logo-card {
+  flex: 0 0 calc(100% - var(--space-6));
+  min-width: 0;
+  scroll-snap-align: start;
+  min-height: 52dvh;
+}
+
+.logo-card__lead {
+  font: var(--text-heading-s);
+  letter-spacing: var(--tracking-heading-s);
+}
+
+.logo-card__whole {
+  margin-top: var(--space-3);
+  font: var(--text-display-l);
+  letter-spacing: var(--tracking-display-l);
+}
+
+.logo-card__whole--fit {
+  font: var(--text-display-m);
+  letter-spacing: var(--tracking-display-m);
+}
+
+.slider-pos { margin-top: var(--space-2); }
+
+.about { margin-top: var(--space-6); }
+.about-links { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
+.about-ver { margin-top: var(--space-3); color: var(--muted); font: var(--text-caption); }
+
+.install-steps { margin-top: var(--space-1); color: var(--muted); font: var(--text-caption); }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.update-toast {
+  position: fixed;
+  left: var(--gutter-app);
+  right: var(--gutter-app);
+  bottom: calc(var(--space-2) + env(safe-area-inset-bottom, 0px));
+  width: auto;
+  cursor: pointer;
+}

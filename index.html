@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-accent="forest">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+
+<title>How Many Logos — how many logos is your life</title>
+<meta name="description" content="Enter a logo price, then see how many logos you need to design for a MacBook Pro, iPhone Duo, Leica, Eames chair or Cybertruck. Everything stays here.">
+<link rel="canonical" href="https://how-many-logos.ledkov.design/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Ivan Ledkov">
+<link rel="author" href="https://ivanledkov.com/">
+
+<meta name="theme-color" content="#20641C">
+
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hm Logos?">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="How Many Logos">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:title" content="How Many Logos — how many logos is your life">
+<meta property="og:description" content="Enter a logo price, then see how many logos you need to design for a MacBook Pro, iPhone Duo, Leica, Eames chair or Cybertruck. Everything stays here.">
+<meta property="og:url" content="https://how-many-logos.ledkov.design/">
+<meta property="og:image" content="https://how-many-logos.ledkov.design/og-cover.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How Many Logos cover asking how many logos your life costs">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How Many Logos — how many logos is your life">
+<meta name="twitter:description" content="Enter a logo price, then see how many logos you need to design for a MacBook Pro, iPhone Duo, Leica, Eames chair or Cybertruck. Everything stays here.">
+<meta name="twitter:image" content="https://how-many-logos.ledkov.design/og-cover.png?v=2">
+<meta name="twitter:image:alt" content="How Many Logos cover asking how many logos your life costs">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://how-many-logos.ledkov.design/#app",
+  "name": "How Many Logos",
+  "url": "https://how-many-logos.ledkov.design/",
+  "description": "Enter a logo price, then see how many logos you need to design for a MacBook Pro, iPhone Duo, Leica, Eames chair or Cybertruck. Everything stays here.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires a modern browser with JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "image": "https://how-many-logos.ledkov.design/og-cover.png?v=2",
+  "author": { "@id": "https://ivanledkov.com/#person" },
+  "publisher": { "@id": "https://ivanledkov.com/#person" }
+}
+</script>
+
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("how-many-logos.theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      var lang = localStorage.getItem("how-many-logos.lang");
+      if (lang === "ru" || lang === "en") document.documentElement.lang = lang;
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="leds.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<noscript><p class="noscript">How Many Logos needs JavaScript. Enter a logo price, then see how many logos you need to design for a MacBook Pro, iPhone Duo, Leica, Eames chair or Cybertruck. Everything stays here.</p></noscript>
+
+<section class="ds-poster" id="welcome">
+  <div class="ds-poster__label">How Many Logos</div>
+  <div class="ds-poster__body">
+    <h1 class="ds-poster__question">How many logos is your life?</h1>
+    <p class="ds-poster__note">My wife once said our holiday was only a logo and a half. Try to estimate how many logos you need for life.</p>
+  </div>
+  <div class="ds-poster__bottom">
+    <button class="ds-action ds-action--on-accent ds-arrow" id="welcomeNext" type="button">Continue</button>
+  </div>
+</section>
+
+<div class="ds-app" id="app" hidden></div>
+<div class="ds-toast toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="ds-toast update-toast" id="updateToast" role="status" hidden>Updated. Reload for the latest version.</div>
+
+<script src="app.js"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    var hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (!hadController) { hadController = true; return; }
+      var t = document.getElementById("updateToast");
+      t.hidden = false;
+      t.addEventListener("click", function () { location.reload(); });
+    });
+    addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+  }
+  if (navigator.storage && navigator.storage.persist) { navigator.storage.persist(); }
+</script>
+</body>
+</html>
