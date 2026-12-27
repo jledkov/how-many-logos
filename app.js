@@ -2,7 +2,7 @@
   'use strict';
 
   const KEY = 'how-many-logos';
-  const VERSION = '1.2.0';
+  const VERSION = '1.3.0';
   const SITE = 'how-many-logos.ledkov.design';
   const PRESET_REV = 3;
   const DEFAULT_PRESETS = [
@@ -66,7 +66,7 @@
         light: 'Light',
         dark: 'Dark',
         auto: 'Auto',
-        aboutText: 'Made by Ivan Ledkov with Grok Build. Your prices never leave your browser — nothing is collected.',
+        aboutText: 'Made by Ivan Ledkov with Grok Build. Your prices stay in your browser. Page views are counted with Vercel Web Analytics.',
         installApp: 'Install app',
         install: 'Install',
         installIos: 'Share, then Add to Home Screen.',
@@ -125,7 +125,7 @@
         light: 'Светлая',
         dark: 'Тёмная',
         auto: 'Авто',
-        aboutText: 'Сделал Иван Ледков вместе с Grok Build. Цены не покидают браузер — мы ничего не собираем.',
+        aboutText: 'Сделал Иван Ледков вместе с Grok Build. Цены остаются в браузере. Просмотры страниц считает Vercel Web Analytics.',
         installApp: 'Установить приложение',
         install: 'Установить',
         installIos: 'Нажми «Поделиться», затем «На экран Домой».',

@@ -12,7 +12,7 @@ python3 -m http.server 8000   # then open http://localhost:8000/
 
 ## Data
 
-Language, theme, logo price and goals stay in this browser (`localStorage`, keys start with `how-many-logos.`). Nothing is sent anywhere.
+Language, theme, logo price and goals stay in this browser (`localStorage`, keys start with `how-many-logos.`). Page views are counted with Vercel Web Analytics.
 
 ## Release
 

@@ -11,7 +11,7 @@ This is a PWA built on **LEDS**, Ivan Ledkov's design system (plain CSS, no buil
 
 - Files: `index.html`, `app.css` (this app's own layout only), `leds.css` (a copy of the design system, never edit by hand), `manifest.webmanifest`, `sw.js`, icons, `og-cover.png`, `robots.txt`, `sitemap.xml`, `vercel.json`.
 - Style only with LEDS classes (`.ds-*`) and tokens (`var(--space-3)`, `var(--accent)`). No raw colours or pixel sizes in `app.css`. Missing something: add it to the design system, then sync `leds.css`.
-- No third-party requests (CDN fonts, scripts, analytics). The font is the system font.
+- No third-party requests (CDN fonts, scripts, analytics). The font is the system font. The owner approved Vercel Web Analytics page views via the same-origin `/_vercel/insights/` script; other analytics stay off.
 - Offline-first service worker. **Bump `CACHE` in `sw.js` whenever a cached file changes.** Add every new file the first screen needs to `ASSETS`.
 - State in `localStorage`/IndexedDB under the `how-many-logos.` prefix, always in try/catch. Nothing leaves the device without the owner's approval. Provide Export/Import before 1.0.
 - Every screen keeps 40px (`var(--space-5)`) of empty padding at the bottom so links do not sit on the edge.
