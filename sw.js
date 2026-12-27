@@ -1,5 +1,5 @@
 /* App-shell cache, offline-first. Bump the number in CACHE whenever you change any file below. */
-const CACHE = 'how-many-logos-v20';
+const CACHE = 'how-many-logos-v21';
 const ASSETS = [
   './',
   './index.html',
@@ -29,6 +29,9 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  const url = new URL(e.request.url);
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/_vercel/')) return;
   e.respondWith(
     caches.match(e.request).then((hit) =>
       hit || fetch(e.request).then((res) => {

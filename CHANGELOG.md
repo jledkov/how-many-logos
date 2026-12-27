@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0 (2026-12-27)
+
+- Page views are counted with Vercel Web Analytics. Prices and goals still stay in this browser.
+
 ## 1.2.0 (2026-12-19)
 
 - Welcome uses the owner’s line about a holiday and a logo and a half.
